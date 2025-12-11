@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container section">
+
+  <div class="dashboard-head">
+    <div>
+      <h2 class="section-title">Customer Dashboard</h2>
+      <p class="section-sub">Your bookings and activity</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Upcoming Bookings</div>
+      <div class="stat-value">{{ stats.upcoming }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Past Bookings</div>
+      <div class="stat-value">{{ stats.past }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Spent</div>
+      <div class="stat-value">GBP {{ "%.2f"|format(stats.spent_cents/100) }}</div>
+    </div>
+  </div>
+
+  <!-- Upcoming table -->
+  <div class="section-head mt-18">
+    <h3 class="section-title">Upcoming Bookings</h3>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Provider</th>
+          <th>Start</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if upcoming and upcoming|length > 0 %}
+          {% for b in upcoming %}
+            <tr>
+              <td>{{ b.service_title }}</td>
+              <td>{{ b.provider_name }}</td>
+              <td>{{ b.start_at }}</td>
+              <td><span class="status {{ b.status }}">{{ b.status }}</span></td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="4" class="text-muted">No upcoming bookings.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

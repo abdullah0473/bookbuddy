@@ -1,0 +1,85 @@
+<!-- 
+user@gmail.com  (admin)
+123456
+
+customer@gmail.com
+123456 
+
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{{ title or "BookBuddy" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="logo" href="{{ url_for('services.home') }}">
+        <span class="logo-mark">B</span>
+        <span>BookBuddy</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="{{ url_for('services.home') }}" class="{{ 'active' if active=='home' else '' }}">Home</a>
+        <a href="{{ url_for('services.explore') }}" class="{{ 'active' if active=='explore' else '' }}">Explore</a>
+
+        {% if user and user.role == "provider" %}
+          <a href="{{ url_for('services.add_service_get') }}" class="{{ 'active' if active=='add' else '' }}">Add Service</a>
+        {% endif %}
+
+        {% if user %}
+          <a href="{{ url_for('dashboard.dashboard_root') }}" class="{{ 'active' if active=='dashboard' else '' }}">Dashboard</a>
+        {% endif %}
+      </nav>
+
+      <div class="nav-actions">
+        {% if user %}
+          <span class="text-muted">Hi, {{ user.name }}</span>
+          <a class="btn btn-ghost btn-small" href="{{ url_for('auth.logout') }}">Logout</a>
+        {% else %}
+          <a class="btn btn-ghost btn-small" href="{{ url_for('auth.login_get') }}">Login</a>
+          <a class="btn btn-primary btn-small" href="{{ url_for('auth.register_get') }}">Create Account</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <!-- Flash messages -->
+  <div class="container flash-wrap">
+    {% set flashes = get_flashed_messages() %}
+    {% for f in flashes %}
+      {% if f is sequence and f|length == 2 %}
+        {% set kind = f[0] %}
+        {% set msg = f[1] %}
+      {% else %}
+        {% set kind = 'success' %}
+        {% set msg = f %}
+      {% endif %}
+      <div class="flash {{ kind }}">
+        <div class="msg">{{ msg }}</div>
+        <div class="close">✖</div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Page content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© {{ (2025) }} BookBuddy</div>
+      <div class="text-muted">Service Booking</div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

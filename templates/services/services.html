@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container section">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">Explore Services</h2>
+      <p class="section-sub">Filter by title, category, and minimum price</p>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <form class="filters">
+    <div class="form-row">
+      <label for="filterSearch">Search</label>
+      <input id="filterSearch" type="text" placeholder="Search by title">
+    </div>
+
+    <div class="form-row">
+      <label for="filterCategory">Category</label>
+      <select id="filterCategory">
+        <option value="">All categories</option>
+        {% for s in services %}
+          <option value="{{ s.category }}">{{ s.category }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label for="filterMinPrice">Min Price (cents)</label>
+      <input id="filterMinPrice" type="number" min="0" placeholder="0">
+    </div>
+
+    <button id="filterApply" class="btn btn-primary" type="button">Apply</button>
+  </form>
+
+  <!-- Services list -->
+  <div class="service-list grid grid-2">
+    {% if services and services|length > 0 %}
+      {% for s in services %}
+        <div class="card service-card js-serviceCard"
+             data-title="{{ s.title }}"
+             data-category="{{ s.category }}"
+             data-price="{{ s.price_cents }}">
+
+          <div class="card-img">
+            {% if s.image_url %}
+              <img src="{{ s.image_url }}" alt="{{ s.title }}">
+            {% else %}
+              Image
+            {% endif %}
+          </div>
+
+          <div class="card-body">
+            <div class="card-title">{{ s.title }}</div>
+            <div class="card-meta">
+              <span class="badge">{{ s.category }}</span>
+              <span>{{ s.duration_min }} min</span>
+              <span class="price">
+                {{ s.currency }} {{ "%.2f"|format(s.price_cents/100) }}
+              </span>
+            </div>
+
+            <p class="text-muted mt-6">
+              {{ s.description[:120] }}{% if s.description|length > 120 %}...{% endif %}
+            </p>
+
+            <div class="service-actions">
+              <a class="btn btn-primary btn-small" href="{{ url_for('services.service_detail', service_id=s.id) }}">
+                View Details
+              </a>
+            </div>
+          </div>
+
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="card">No active services found.</div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

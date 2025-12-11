@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container section">
+
+  <div class="dashboard-head">
+    <div>
+      <h2 class="section-title">Provider Dashboard</h2>
+      <p class="section-sub">Manage services and view bookings</p>
+    </div>
+    <a class="btn btn-primary btn-small" href="{{ url_for('services.add_service_get') }}">Add Service</a>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">My Services</div>
+      <div class="stat-value">{{ stats.services }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Upcoming Bookings</div>
+      <div class="stat-value">{{ stats.upcoming }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Expected Earnings</div>
+      <div class="stat-value">GBP {{ "%.2f"|format(stats.earnings_cents/100) }}</div>
+    </div>
+  </div>
+
+  <!-- My services -->
+  <div class="section-head mt-18">
+    <h3 class="section-title">My Services</h3>
+  </div>
+
+  <div class="grid grid-2">
+    {% if services and services|length > 0 %}
+      {% for s in services %}
+        <div class="card">
+          <div class="card-img">
+            {% if s.image_url %}
+              <img src="{{ s.image_url }}" alt="{{ s.title }}">
+            {% else %}
+              Image
+            {% endif %}
+          </div>
+          <div class="card-body">
+            <div class="card-title">{{ s.title }}</div>
+            <div class="card-meta">
+              <span class="badge">{{ s.category }}</span>
+              <span>{{ s.duration_min }} min</span>
+              <span class="price">{{ s.currency }} {{ "%.2f"|format(s.price_cents/100) }}</span>
+            </div>
+            <div class="mt-10">
+              <a class="btn btn-ghost btn-small" href="{{ url_for('services.service_detail', service_id=s.id) }}">
+                View Page
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="card">You have not added any services yet.</div>
+    {% endif %}
+  </div>
+
+  <!-- Upcoming bookings -->
+  <div class="section-head mt-18">
+    <h3 class="section-title">Upcoming Bookings</h3>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Customer</th>
+          <th>Start</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if upcoming and upcoming|length > 0 %}
+          {% for b in upcoming %}
+            <tr>
+              <td>{{ b.service_title }}</td>
+              <td>{{ b.seeker_name }}</td>
+              <td>{{ b.start_at }}</td>
+              <td><span class="status {{ b.status }}">{{ b.status }}</span></td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="4" class="text-muted">No upcoming bookings.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

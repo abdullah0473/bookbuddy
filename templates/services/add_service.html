@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+  <div class="form-wrap">
+    <h2 class="form-title">Add New Service</h2>
+
+    <form id="serviceForm" action="{{ url_for('services.add_service_post') }}" method="POST" enctype="multipart/form-data">
+
+      <div class="form-grid">
+
+        <div class="form-row">
+          <label for="svcTitle">Service Title</label>
+          <input id="svcTitle" name="title" type="text" placeholder="e.g., Online Tutor Session" required>
+          <div class="field-error"></div>
+          <div class="field-ok"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="svcCategory">Category</label>
+          <select id="svcCategory" name="category" required>
+            <option value="">Select category</option>
+            <option>Consulting</option>
+            <option>Tutoring</option>
+            <option>Design</option>
+            <option>Fitness</option>
+            <option>Tech Support</option>
+            <option>Other</option>
+          </select>
+          <div class="field-error"></div>
+          <div class="field-ok"></div>
+        </div>
+
+        <div class="form-row" style="grid-column:1/-1">
+          <label for="svcDesc">Description</label>
+          <textarea id="svcDesc" name="description" placeholder="Explain what you offer..." required></textarea>
+          <div class="field-error"></div>
+          <div class="field-ok"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="svcDuration">Duration (minutes)</label>
+          <input id="svcDuration" name="duration_min" type="number" min="1" value="60" required>
+          <div class="field-error"></div>
+          <div class="field-ok"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="svcPrice">Price (cents)</label>
+          <input id="svcPrice" name="price_cents" type="number" min="1" placeholder="e.g., 2500" required>
+          <div class="field-error"></div>
+          <div class="field-ok"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="svcCurrency">Currency</label>
+          <input id="svcCurrency" name="currency" type="text" value="GBP" required>
+          <div class="field-error"></div>
+          <div class="field-ok"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="svcImage">Cover Image</label>
+          <input id="svcImage" name="image" type="file" accept="image/*">
+          <div class="help">PNG/JPG/WEBP, max 2MB</div>
+          <div class="field-error"></div>
+          <div class="field-ok"></div>
+        </div>
+
+        <div class="form-row checkbox" style="grid-column:1/-1">
+          <input id="svcActive" name="is_active" type="checkbox" checked>
+          <label for="svcActive">Active (visible to customers)</label>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Submit Service</button>
+        <a class="btn btn-ghost" href="{{ url_for('dashboard.provider_dashboard') }}">Back to Dashboard</a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+{% endblock %}

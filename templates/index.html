@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <h1 class="hero-title">Book services online in minutes.</h1>
+      <p class="hero-sub">
+        BookBuddy helps customers find trusted providers and reserve a time without calling or messaging.
+        Providers manage services and bookings in one simple dashboard.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="{{ url_for('services.explore') }}">Explore Services</a>
+        {% if not user %}
+          <a class="btn btn-ghost" href="{{ url_for('auth.register_get') }}">Become a Provider</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="hero-img" aria-label="Hero image"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Top Services</h2>
+        <p class="section-sub">Latest active services added by providers</p>
+      </div>
+      <a class="btn btn-ghost btn-small" href="{{ url_for('services.explore') }}">See all</a>
+    </div>
+
+    <div class="grid grid-3">
+      {% if top_services and top_services|length > 0 %}
+        {% for s in top_services %}
+          <div class="card">
+            <div class="card-img">
+              {% if s.image_url %}
+                <img src="{{ s.image_url }}" alt="{{ s.title }}">
+              {% else %}
+                Image
+              {% endif %}
+            </div>
+            <div class="card-body">
+              <div class="card-title">{{ s.title }}</div>
+              <div class="card-meta">
+                <span class="badge">{{ s.category }}</span>
+                <span>{{ s.duration_min }} min</span>
+                <span class="price">
+                  {{ s.currency }} {{ "%.2f"|format(s.price_cents/100) }}
+                </span>
+              </div>
+              <div class="mt-10">
+                <a class="btn btn-primary btn-small" href="{{ url_for('services.service_detail', service_id=s.id) }}">
+                  View & Book
+                </a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="card">No services yet. Providers can add services after login.</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">About BookBuddy</h2>
+        <p class="section-sub">Why this platform exists</p>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card about-card">
+        <div class="about-icon">1</div>
+        <h3 class="card-title">Quick Search</h3>
+        <p class="text-muted">
+          Customers can explore active services by title, category, and price filters.
+        </p>
+      </div>
+
+      <div class="card about-card">
+        <div class="about-icon">2</div>
+        <h3 class="card-title">Easy Booking</h3>
+        <p class="text-muted">
+          Booking is fast and safe, no double booking and a clear confirmation.
+        </p>
+      </div>
+
+      <div class="card about-card">
+        <div class="about-icon">3</div>
+        <h3 class="card-title">Provider Dashboard</h3>
+        <p class="text-muted">
+          Providers manage services and see upcoming bookings in one place.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

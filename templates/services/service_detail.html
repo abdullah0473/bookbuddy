@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container section">
+
+  <div class="service-hero">
+    <div class="service-hero-img">
+      {% if service.image_url %}
+        <img src="{{ service.image_url }}" alt="{{ service.title }}">
+      {% else %}
+        <div class="card-img" style="height:100%">Image</div>
+      {% endif %}
+    </div>
+
+    <div class="service-panel">
+      <h2>{{ service.title }}</h2>
+      <p>{{ service.description }}</p>
+
+      <div class="service-info">
+        <div class="info-item">
+          <span>Category</span>
+          {{ service.category }}
+        </div>
+        <div class="info-item">
+          <span>Duration</span>
+          {{ service.duration_min }} minutes
+        </div>
+        <div class="info-item">
+          <span>Price</span>
+          {{ service.currency }} {{ "%.2f"|format(service.price_cents/100) }}
+        </div>
+        <div class="info-item">
+          <span>Provider</span>
+          {{ provider.name if provider else "Unknown" }}
+        </div>
+      </div>
+
+      <!-- Booking -->
+      <form action="{{ url_for('services.book_service', service_id=service.id) }}" method="POST" class="mt-14">
+        <button class="btn btn-primary" type="submit">Book This Service</button>
+      </form>
+      <p class="help mt-6">Booking uses an auto-slot (next day). Real slot picker comes later.</p>
+    </div>
+  </div>
+
+  <!-- Reviews -->
+  <div class="reviews-wrap">
+    <div class="section-head mt-18">
+      <div>
+        <h3 class="section-title">Reviews</h3>
+        <p class="section-sub">What customers say</p>
+      </div>
+    </div>
+
+    {% if reviews and reviews|length > 0 %}
+      {% for r in reviews %}
+        <div class="review">
+          <div class="review-top">
+            <div class="review-name">{{ r.user_name }}</div>
+            <div class="stars">{{ "★"*r.stars }}{{ "☆"*(5-r.stars) }}</div>
+          </div>
+          <div class="review-text">{{ r.comment }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="card">No reviews yet.</div>
+    {% endif %}
+  </div>
+
+  <!-- Add review -->
+  {% if user %}
+    <div class="form-wrap mt-18">
+      <h3 class="form-title">Leave a Review</h3>
+      <form action="{{ url_for('services.add_review', service_id=service.id) }}" method="POST">
+
+        <div class="form-row">
+          <label for="stars">Stars (1–5)</label>
+          <select name="stars" id="stars">
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Okay</option>
+            <option value="1">1 - Poor</option>
+          </select>
+        </div>
+
+        <div class="form-row mt-10">
+          <label for="comment">Comment</label>
+          <textarea name="comment" id="comment" placeholder="Write your feedback..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Post Review</button>
+        </div>
+
+      </form>
+    </div>
+  {% else %}
+    <div class="card mt-18">
+      Please <a href="{{ url_for('auth.login_get') }}"><b>login</b></a> to post a review.
+    </div>
+  {% endif %}
+
+</div>
+
+{% endblock %}
